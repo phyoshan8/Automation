@@ -14,7 +14,7 @@ from telegram.ext import (
 )
 
 from .config import load_settings
-from .i18n import button_regex, confirm_menu, language_menu, main_menu, settings_menu, t
+from .i18n import admin_menu, button_regex, confirm_menu, language_menu, main_menu, settings_menu, t
 from .reports import EDIT_FIELDS, edit_key_help, list_message, normalize_edit_key, order_preview, saved_message, today_report_message
 from .services import AdminService, OrderService
 from .storage_factory import build_storage
@@ -136,7 +136,14 @@ async def show_admin_panel(update: Update, context: ContextTypes.DEFAULT_TYPE) -
     if not is_admin_user(update, context):
         await reply_text_safe(update, t(lang, "admin_access_denied"), reply_markup=main_menu_for(update, context, lang))
         return
-    await reply_text_safe(update, t(lang, "admin_panel_title"), reply_markup=main_menu_for(update, context, lang))
+    await reply_text_safe(update, t(lang, "admin_panel_title"), reply_markup=admin_menu(lang))
+
+
+async def reject_non_admin(update: Update, context: ContextTypes.DEFAULT_TYPE, lang: str) -> bool:
+    if is_admin_user(update, context):
+        return False
+    await reply_text_safe(update, t(lang, "admin_access_denied"), reply_markup=main_menu_for(update, context, lang))
+    return True
 
 
 async def begin_order(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
@@ -291,24 +298,30 @@ async def receive_edit_value(update: Update, context: ContextTypes.DEFAULT_TYPE)
 
 async def show_unpaid(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     lang = get_lang(update, context) or "en"
+    if await reject_non_admin(update, context, lang):
+        return
     rows = admin_service_from_context(context).unpaid_orders()
     title = "Unpaid List 📋" if lang == "en" else "မရှင်းရစာရင်း 📋"
     empty = "No unpaid/COD/deposit orders ✅" if lang == "en" else "မရှင်းရ/COD/Deposit order မရှိပါ ✅"
-    await reply_text_safe(update, list_message(title, rows, empty), reply_markup=main_menu_for(update, context, lang))
+    await reply_text_safe(update, list_message(title, rows, empty), reply_markup=admin_menu(lang))
 
 
 async def show_pending(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     lang = get_lang(update, context) or "en"
+    if await reject_non_admin(update, context, lang):
+        return
     rows = admin_service_from_context(context).pending_delivery_orders()
     title = "Pending Delivery 🚚" if lang == "en" else "ပို့ရန်စာရင်း 🚚"
     empty = "No pending delivery orders ✅" if lang == "en" else "ပို့ရန်ကျန် order မရှိပါ ✅"
-    await reply_text_safe(update, list_message(title, rows, empty), reply_markup=main_menu_for(update, context, lang))
+    await reply_text_safe(update, list_message(title, rows, empty), reply_markup=admin_menu(lang))
 
 
 async def show_report(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     lang = get_lang(update, context) or "en"
+    if await reject_non_admin(update, context, lang):
+        return
     report = admin_service_from_context(context).today_report()
-    await reply_text_safe(update, today_report_message(report, lang), reply_markup=main_menu_for(update, context, lang))
+    await reply_text_safe(update, today_report_message(report, lang), reply_markup=admin_menu(lang))
 
 
 async def cancel(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:

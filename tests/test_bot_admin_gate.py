@@ -4,7 +4,7 @@ import asyncio
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
-from src.bot import main_menu_for, show_admin_panel
+from src.bot import main_menu_for, show_admin_panel, show_unpaid
 from src.i18n import t
 
 
@@ -23,6 +23,9 @@ class FakeAdminService:
 
     def is_admin_user(self, telegram_user_id):
         return self.is_admin
+
+    def unpaid_orders(self):
+        return []
 
 
 def make_context(*, is_admin: bool):
@@ -83,4 +86,18 @@ def test_show_admin_panel_allows_admin_user():
     update.message.reply_text.assert_awaited_once()
     args, kwargs = update.message.reply_text.await_args
     assert args[0] == t("en", "admin_panel_title")
-    assert [t("en", "admin_panel")] in keyboard_text(kwargs["reply_markup"])
+    assert [t("en", "unpaid_list"), t("en", "pending_list")] in keyboard_text(kwargs["reply_markup"])
+    assert [t("en", "today_report")] in keyboard_text(kwargs["reply_markup"])
+    assert [t("en", "back")] in keyboard_text(kwargs["reply_markup"])
+
+
+def test_show_unpaid_blocks_non_admin_user():
+    update = make_update()
+    context = make_context(is_admin=False)
+
+    asyncio.run(show_unpaid(update, context))
+
+    update.message.reply_text.assert_awaited_once()
+    args, kwargs = update.message.reply_text.await_args
+    assert args[0] == t("en", "admin_access_denied")
+    assert [t("en", "admin_panel")] not in keyboard_text(kwargs["reply_markup"])

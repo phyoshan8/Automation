@@ -37,7 +37,7 @@ TEXT = {
         "enter_new_value": "Enter new value for {field}.",
         "cancelled": "Cancelled. Back to main menu.",
         "settings_title": "Settings: choose what to change.",
-        "admin_panel_title": "Admin panel: more actions will be added here.",
+        "admin_panel_title": "Admin panel: choose an admin action.",
         "admin_access_denied": "Admin only ❌",
     },
     "my": {
@@ -73,7 +73,7 @@ TEXT = {
         "enter_new_value": "{field} အတွက် value အသစ် ရိုက်ပါ။",
         "cancelled": "မလုပ်တော့ပါ။ Main menu ပြန်သွားပါမယ်။",
         "settings_title": "Settings: ပြင်ချင်တာကို ရွေးပါ။",
-        "admin_panel_title": "Admin panel: နောက်ထပ် action တွေ ဒီမှာ ထည့်သွားပါမယ်။",
+        "admin_panel_title": "Admin panel: admin action တစ်ခု ရွေးပါ။",
         "admin_access_denied": "Admin only ❌",
     },
 }
@@ -106,12 +106,22 @@ def button_regex(name: str) -> str:
 def main_menu(lang: str, *, is_admin: bool = False) -> ReplyKeyboardMarkup:
     rows = [
         [t(lang, "add_order")],
-        [t(lang, "unpaid_list"), t(lang, "pending_list")],
-        [t(lang, "today_report"), t(lang, "settings")],
+        [t(lang, "settings")],
     ]
     if is_admin:
-        rows.insert(2, [t(lang, "admin_panel")])
+        rows.insert(1, [t(lang, "admin_panel")])
     return ReplyKeyboardMarkup(rows, resize_keyboard=True)
+
+
+def admin_menu(lang: str) -> ReplyKeyboardMarkup:
+    return ReplyKeyboardMarkup(
+        [
+            [t(lang, "unpaid_list"), t(lang, "pending_list")],
+            [t(lang, "today_report")],
+            [t(lang, "back")],
+        ],
+        resize_keyboard=True,
+    )
 
 
 def language_menu() -> ReplyKeyboardMarkup:
