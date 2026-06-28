@@ -39,6 +39,28 @@ TEXT = {
         "settings_title": "Settings: choose what to change.",
         "admin_panel_title": "Admin panel: choose an admin action.",
         "admin_access_denied": "Admin only ❌",
+        "admin_orders": "📦 Orders",
+        "admin_statistics": "📊 Statistics",
+        "admin_products": "🛍️ Products",
+        "admin_customers": "👥 Customers",
+        "admin_menu_back": "⬅️ Admin Menu",
+        "admin_orders_title": "Orders: choose an action.",
+        "admin_statistics_title": "Statistics: choose an action.",
+        "admin_products_title": "Products: choose an action.",
+        "admin_customers_title": "Customers: choose an action.",
+        "admin_view_pending": "View Pending",
+        "admin_unpaid_orders": "Unpaid Orders",
+        "admin_view_all_orders": "View All",
+        "admin_export_orders": "Export Orders",
+        "admin_today_summary": "Today Summary",
+        "admin_this_month": "This Month",
+        "admin_top_products": "Top Products",
+        "admin_view_all_products": "View All Products",
+        "admin_add_product": "Add Product",
+        "admin_stock_alerts": "Stock Alerts",
+        "admin_view_all_customers": "View All Customers",
+        "admin_top_customers": "Top Customers",
+        "admin_coming_soon": "This admin feature is coming soon.",
     },
     "my": {
         "choose_language": "ဘာသာစကားရွေးပါ။",
@@ -75,6 +97,28 @@ TEXT = {
         "settings_title": "Settings: ပြင်ချင်တာကို ရွေးပါ။",
         "admin_panel_title": "Admin panel: admin action တစ်ခု ရွေးပါ။",
         "admin_access_denied": "Admin only ❌",
+        "admin_orders": "📦 အော်ဒါများ",
+        "admin_statistics": "📊 စာရင်းချုပ်",
+        "admin_products": "🛍️ ပစ္စည်းများ",
+        "admin_customers": "👥 Customer များ",
+        "admin_menu_back": "⬅️ Admin Menu",
+        "admin_orders_title": "Orders: လုပ်ချင်တာကို ရွေးပါ။",
+        "admin_statistics_title": "Statistics: ကြည့်ချင်တာကို ရွေးပါ။",
+        "admin_products_title": "Products: လုပ်ချင်တာကို ရွေးပါ။",
+        "admin_customers_title": "Customers: ကြည့်ချင်တာကို ရွေးပါ။",
+        "admin_view_pending": "ပို့ရန်ကျန်",
+        "admin_unpaid_orders": "မရှင်းရစာရင်း",
+        "admin_view_all_orders": "အားလုံးကြည့်ရန်",
+        "admin_export_orders": "Export ထုတ်ရန်",
+        "admin_today_summary": "ဒီနေ့စာရင်းချုပ်",
+        "admin_this_month": "ဒီလစာရင်း",
+        "admin_top_products": "အရောင်းကောင်းပစ္စည်းများ",
+        "admin_view_all_products": "ပစ္စည်းအားလုံး",
+        "admin_add_product": "ပစ္စည်းထည့်ရန်",
+        "admin_stock_alerts": "Stock သတိပေးချက်",
+        "admin_view_all_customers": "Customer အားလုံး",
+        "admin_top_customers": "အများဆုံးဝယ်သူများ",
+        "admin_coming_soon": "ဒီ admin feature ကို မကြာခင် ထည့်ပါမယ်။",
     },
 }
 
@@ -84,6 +128,23 @@ BUTTONS = {
     "pending_list": {"🚚 Pending Delivery", "🚚 ပို့ရန်စာရင်း", "🚚 Pending / ပို့ရန်စာရင်း"},
     "today_report": {"📊 Today Report", "📊 ဒီနေ့ Report", "📊 Today Report / ဒီနေ့ Report"},
     "admin_panel": {"🛠️ Admin Panel"},
+    "admin_orders": {"📦 Orders", "📦 အော်ဒါများ", "📦 Orders / အော်ဒါများ"},
+    "admin_statistics": {"📊 Statistics", "📊 စာရင်းချုပ်", "📊 Statistics / စာရင်းချုပ်"},
+    "admin_products": {"🛍️ Products", "🛍️ ပစ္စည်းများ", "🛍️ Products / ပစ္စည်းများ"},
+    "admin_customers": {"👥 Customers", "👥 Customer များ", "👥 Customers / Customer များ"},
+    "admin_menu_back": {"⬅️ Admin Menu"},
+    "admin_view_pending": {"View Pending", "ပို့ရန်ကျန်", "View Pending / ပို့ရန်ကျန်"},
+    "admin_unpaid_orders": {"Unpaid Orders", "မရှင်းရစာရင်း", "Unpaid Orders / မရှင်းရစာရင်း"},
+    "admin_view_all_orders": {"View All", "အားလုံးကြည့်ရန်", "View All / အားလုံးကြည့်ရန်"},
+    "admin_export_orders": {"Export Orders", "Export ထုတ်ရန်", "Export Orders / Export ထုတ်ရန်"},
+    "admin_today_summary": {"Today Summary", "ဒီနေ့စာရင်းချုပ်", "Today Summary / ဒီနေ့စာရင်းချုပ်"},
+    "admin_this_month": {"This Month", "ဒီလစာရင်း", "This Month / ဒီလစာရင်း"},
+    "admin_top_products": {"Top Products", "အရောင်းကောင်းပစ္စည်းများ", "Top Products / အရောင်းကောင်းပစ္စည်းများ"},
+    "admin_view_all_products": {"View All Products", "ပစ္စည်းအားလုံး", "View All Products / ပစ္စည်းအားလုံး"},
+    "admin_add_product": {"Add Product", "ပစ္စည်းထည့်ရန်", "Add Product / ပစ္စည်းထည့်ရန်"},
+    "admin_stock_alerts": {"Stock Alerts", "Stock သတိပေးချက်", "Stock Alerts / Stock သတိပေးချက်"},
+    "admin_view_all_customers": {"View All Customers", "Customer အားလုံး", "View All Customers / Customer အားလုံး"},
+    "admin_top_customers": {"Top Customers", "အများဆုံးဝယ်သူများ", "Top Customers / အများဆုံးဝယ်သူများ"},
     "settings": {"⚙️ Settings", "⚙️ Settings / ဘာသာစကား"},
     "language": {"🌐 Language", "🌐 ဘာသာစကား"},
     "back": {"⬅️ Back", "⬅️ နောက်သို့"},
@@ -116,9 +177,52 @@ def main_menu(lang: str, *, is_admin: bool = False) -> ReplyKeyboardMarkup:
 def admin_menu(lang: str) -> ReplyKeyboardMarkup:
     return ReplyKeyboardMarkup(
         [
-            [t(lang, "unpaid_list"), t(lang, "pending_list")],
-            [t(lang, "today_report")],
+            [t(lang, "admin_orders"), t(lang, "admin_statistics")],
+            [t(lang, "admin_products"), t(lang, "admin_customers")],
             [t(lang, "back")],
+        ],
+        resize_keyboard=True,
+    )
+
+
+def admin_orders_menu(lang: str) -> ReplyKeyboardMarkup:
+    return ReplyKeyboardMarkup(
+        [
+            [t(lang, "admin_view_pending"), t(lang, "admin_unpaid_orders")],
+            [t(lang, "admin_view_all_orders"), t(lang, "admin_export_orders")],
+            [t(lang, "admin_menu_back")],
+        ],
+        resize_keyboard=True,
+    )
+
+
+def admin_statistics_menu(lang: str) -> ReplyKeyboardMarkup:
+    return ReplyKeyboardMarkup(
+        [
+            [t(lang, "admin_today_summary"), t(lang, "admin_this_month")],
+            [t(lang, "admin_top_products")],
+            [t(lang, "admin_menu_back")],
+        ],
+        resize_keyboard=True,
+    )
+
+
+def admin_products_menu(lang: str) -> ReplyKeyboardMarkup:
+    return ReplyKeyboardMarkup(
+        [
+            [t(lang, "admin_view_all_products"), t(lang, "admin_add_product")],
+            [t(lang, "admin_stock_alerts")],
+            [t(lang, "admin_menu_back")],
+        ],
+        resize_keyboard=True,
+    )
+
+
+def admin_customers_menu(lang: str) -> ReplyKeyboardMarkup:
+    return ReplyKeyboardMarkup(
+        [
+            [t(lang, "admin_view_all_customers"), t(lang, "admin_top_customers")],
+            [t(lang, "admin_menu_back")],
         ],
         resize_keyboard=True,
     )
