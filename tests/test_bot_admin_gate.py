@@ -5,6 +5,8 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 from src.bot import (
+    ASK_PHONE,
+    ask_item,
     main_menu_for,
     show_admin_customers_coming_soon,
     show_admin_customers_menu,
@@ -199,3 +201,33 @@ def test_unimplemented_admin_actions_show_coming_soon_and_stay_in_submenu():
         args, kwargs = update.message.reply_text.await_args
         assert args[0] == t("en", "admin_coming_soon")
         assert any(t("en", expected_button_key) in row for row in keyboard_text(kwargs["reply_markup"]))
+
+
+def test_order_step_blocks_admin_panel_text_during_active_order():
+    update = make_update()
+    update.message.text = "🛠️ Admin Panel"
+    context = make_context(is_admin=True)
+    context.user_data["order"] = {"Customer Name": "Shann"}
+
+    state = asyncio.run(ask_item(update, context))
+
+    assert state == ASK_PHONE
+    assert context.user_data["order"] == {"Customer Name": "Shann"}
+    update.message.reply_text.assert_awaited_once()
+    args, _ = update.message.reply_text.await_args
+    assert args[0] == t("en", "order_in_progress_blocked")
+
+
+def test_order_step_blocks_new_admin_menu_text_during_active_order():
+    update = make_update()
+    update.message.text = t("en", "admin_orders")
+    context = make_context(is_admin=True)
+    context.user_data["order"] = {"Customer Name": "Shann"}
+
+    state = asyncio.run(ask_item(update, context))
+
+    assert state == ASK_PHONE
+    assert context.user_data["order"] == {"Customer Name": "Shann"}
+    update.message.reply_text.assert_awaited_once()
+    args, _ = update.message.reply_text.await_args
+    assert args[0] == t("en", "order_in_progress_blocked")
