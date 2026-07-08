@@ -19,3 +19,6 @@ class AdminService:
 
     def pending_delivery_orders(self) -> list[dict[str, str]]:
         return self.storage.pending_delivery_orders()
+
+    def all_orders(self) -> list[dict[str, str]]:
+        return self.storage.list_all_orders()

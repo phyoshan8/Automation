@@ -440,11 +440,14 @@ async def show_admin_customers_menu(update: Update, context: ContextTypes.DEFAUL
     await reply_text_safe(update, t(lang, "admin_customers_title"), reply_markup=admin_customers_menu(lang))
 
 
-async def show_admin_orders_coming_soon(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+async def show_all_orders(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     lang = get_lang(update, context) or "en"
     if await reject_non_admin(update, context, lang):
         return
-    await reply_text_safe(update, t(lang, "admin_coming_soon"), reply_markup=admin_orders_menu(lang))
+    rows = admin_service_from_context(context).all_orders()
+    title = "All Orders 📋" if lang == "en" else "အော်ဒါအားလုံး 📋"
+    empty = "No orders found ✅" if lang == "en" else "အော်ဒါမရှိပါ။ ✅"
+    await reply_text_safe(update, list_message(title, rows, empty), reply_markup=admin_orders_menu(lang))
 
 
 async def show_admin_statistics_coming_soon(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -789,7 +792,7 @@ def main() -> None:
     app.add_handler(MessageHandler(filters.Regex(button_regex("admin_customers")), show_admin_customers_menu))
     app.add_handler(MessageHandler(filters.Regex(button_regex("admin_view_pending")), show_pending))
     app.add_handler(MessageHandler(filters.Regex(button_regex("admin_unpaid_orders")), show_unpaid))
-    app.add_handler(MessageHandler(filters.Regex(button_regex("admin_view_all_orders")), show_admin_orders_coming_soon))
+    app.add_handler(MessageHandler(filters.Regex(button_regex("admin_view_all_orders")), show_all_orders))
     app.add_handler(MessageHandler(filters.Regex(button_regex("admin_export_orders")), show_admin_orders_coming_soon))
     app.add_handler(MessageHandler(filters.Regex(button_regex("admin_today_summary")), show_report))
     app.add_handler(MessageHandler(filters.Regex(button_regex("admin_this_month")), show_admin_statistics_coming_soon))
