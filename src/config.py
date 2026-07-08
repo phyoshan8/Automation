@@ -17,6 +17,7 @@ class Settings:
     timezone: str
     supabase_url: str | None = None
     supabase_service_role_key: str | None = None
+    google_sheets_export_enabled: bool = False
 
 
 def load_settings() -> Settings:
@@ -33,6 +34,7 @@ def load_settings() -> Settings:
     service_file = os.getenv("GOOGLE_SERVICE_ACCOUNT_FILE", "").strip()
     supabase_url = os.getenv("SUPABASE_URL", "").strip()
     supabase_service_role_key = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+    google_sheets_export_enabled = os.getenv("GOOGLE_SHEETS_EXPORT_ENABLED", "0").strip().lower() in {"1", "true", "yes", "on"}
 
     if not token:
         raise RuntimeError("TELEGRAM_BOT_TOKEN is missing in .env")
@@ -53,6 +55,13 @@ def load_settings() -> Settings:
             raise RuntimeError("SUPABASE_URL is missing in .env")
         if not supabase_service_role_key:
             raise RuntimeError("SUPABASE_SERVICE_ROLE_KEY is missing in .env")
+        if google_sheets_export_enabled:
+            if not sheet_id:
+                raise RuntimeError("GOOGLE_SHEET_ID is missing in .env")
+            if not service_file:
+                raise RuntimeError("GOOGLE_SERVICE_ACCOUNT_FILE is missing in .env")
+            if not service_path.exists():
+                raise RuntimeError(f"Google service account file not found: {service_path}")
 
     return Settings(
         telegram_bot_token=token,
@@ -63,4 +72,5 @@ def load_settings() -> Settings:
         timezone=os.getenv("TIMEZONE", "Asia/Yangon").strip() or "Asia/Yangon",
         supabase_url=supabase_url or None,
         supabase_service_role_key=supabase_service_role_key or None,
+        google_sheets_export_enabled=google_sheets_export_enabled,
     )
