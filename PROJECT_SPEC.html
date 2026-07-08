@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Specification — Telegram Clothing Order Bot</title>
+<style>
+  :root {
+    --bg: #f8f9fa;
+    --surface: #ffffff;
+    --text: #1a1a1a;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+    --primary: #2563eb;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --code-bg: #f3f4f6;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 2rem 1rem;
+  }
+  
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 3rem 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+  }
+  
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  
+  h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin: 3rem 0 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--primary);
+    color: var(--primary);
+  }
+  
+  h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 2rem 0 1rem;
+    color: var(--text);
+  }
+  
+  h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.75rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  
+  p {
+    margin-bottom: 1rem;
+  }
+  
+  ul, ol {
+    margin: 1rem 0 1.5rem 1.5rem;
+  }
+  
+  li {
+    margin-bottom: 0.5rem;
+  }
+  
+  strong {
+    font-weight: 600;
+    color: var(--text);
+  }
+  
+  .card {
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  
+  .badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  .badge-done {
+    background: #d1fae5;
+    color: #065f46;
+  }
+  
+  .badge-todo {
+    background: #fef3c7;
+    color: #92400e;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    background: var(--surface);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  
+  thead {
+    background: var(--primary);
+    color: white;
+  }
+  
+  th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  
+  td {
+    padding: 0.875rem 1rem;
+    border-top: 1px solid var(--border);
+  }
+  
+  tbody tr:hover {
+    background: var(--code-bg);
+  }
+  
+  code {
+    background: var(--code-bg);
+    padding: 0.125rem 0.375rem;
+    border-radius: 4px;
+    font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Code", monospace;
+    font-size: 0.875em;
+    color: #be185d;
+  }
+  
+  pre {
+    background: #1f2937;
+    color: #f9fafb;
+    padding: 1.5rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 1rem 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  
+  pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+  }
+  
+  .feature-card {
+    background: var(--surface);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  
+  .feature-card.done {
+    border-left-color: var(--success);
+  }
+  
+  .feature-card.todo {
+    border-left-color: var(--warning);
+  }
+  
+  .acceptance {
+    background: var(--code-bg);
+    padding: 1rem;
+    border-radius: 6px;
+    margin-top: 1rem;
+  }
+  
+  .acceptance strong {
+    color: var(--primary);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  
+  hr {
+    border: none;
+    border-top: 2px solid var(--border);
+    margin: 3rem 0;
+  }
+  
+  .highlight {
+    background: linear-gradient(120deg, #fef3c7 0%, #fde68a 100%);
+    padding: 0.125rem 0.375rem;
+    border-radius: 4px;
+  }
+  
+  @media (max-width: 768px) {
+    body {
+      padding: 1rem 0.5rem;
+    }
+    
+    header {
+      padding: 2rem 1rem;
+    }
+    
+    h1 {
+      font-size: 2rem;
+    }
+    
+    h2 {
+      font-size: 1.5rem;
+    }
+    
+    .card, .feature-card {
+      padding: 1rem;
+    }
+    
+    th, td {
+      padding: 0.5rem;
+      font-size: 0.875rem;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Project Specification</h1>
+  <p style="font-size: 1.25rem; opacity: 0.95;">Telegram Clothing Order Bot</p>
+</header>
+
+<h2>Product Identity</h2>
+<div class="card">
+  <ul>
+    <li><strong>What:</strong> A Telegram bot for Myanmar clothing sellers to manage customer orders</li>
+    <li><strong>Who:</strong> Phone-only sellers operating online clothing shops in Myanmar</li>
+    <li><strong>Platform:</strong> Telegram (no web UI — sellers use bot buttons, not spreadsheets)</li>
+    <li><strong>Model:</strong> One bot instance per client (seller shop)</li>
+    <li><strong>Languages:</strong> English and Burmese (မြန်မာ)</li>
+  </ul>
+</div>
+
+<h2>Tech Stack</h2>
+
+<h3>Runtime</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>Technology</th>
+      <th>Version</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Language</td><td>Python</td><td>3.13</td></tr>
+    <tr><td>Bot Framework</td><td>python-telegram-bot</td><td>22.8</td></tr>
+    <tr><td>Async Runtime</td><td>asyncio (via python-telegram-bot)</td><td>built-in</td></tr>
+    <tr><td>Config</td><td>python-dotenv</td><td>1.2.2</td></tr>
+    <tr><td>Validation</td><td>pydantic</td><td>2.13.4</td></tr>
+    <tr><td>Testing</td><td>pytest</td><td>9.1.1</td></tr>
+  </tbody>
+</table>
+
+<h3>Data Layer</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>Technology</th>
+      <th>Role</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Primary Database</td><td>Supabase (PostgreSQL)</td><td>Source of truth for orders, users, settings</td></tr>
+    <tr><td>Database Client</td><td>supabase-py</td><td>2.31.0</td></tr>
+    <tr><td>Export Mirror</td><td>Google Sheets</td><td>Optional read-only export destination</td></tr>
+    <tr><td>Sheets Client</td><td>gspread</td><td>6.2.1</td></tr>
+    <tr><td>Auth (Google)</td><td>google-auth + service account</td><td>OAuth2 for Sheets API</td></tr>
+  </tbody>
+</table>
+
+<h3>Storage Architecture</h3>
+<div class="card">
+<pre><code>Storage Protocol (src/storage.py)
+  │
+  ├── SupabaseStorage      — primary, reads/writes PostgreSQL
+  ├── GoogleSheetsStorage  — legacy fallback, reads/writes Sheets
+  ├── GoogleSheetsExporter — write-only mirror (export target)
+  └── MirroredStorage      — decorator: writes to primary + mirror</code></pre>
+
+<p>Factory (<code>build_storage</code>) decides which to instantiate based on <code>.env</code>:</p>
+<ul>
+  <li><code>STORAGE_BACKEND=supabase</code> → SupabaseStorage (optionally wrapped in MirroredStorage)</li>
+  <li><code>STORAGE_BACKEND=sheets</code> → GoogleSheetsStorage (legacy)</li>
+</ul>
+</div>
+
+<h3>Deployment</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>Technology</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Hosting</td><td>Linux VPS (systemd service)</td></tr>
+    <tr><td>Service File</td><td><code>deploy/telegram-clothing-order-bot.service</code></td></tr>
+    <tr><td>Process Manager</td><td>systemd</td></tr>
+    <tr><td>Python Env</td><td>venv (.venv)</td></tr>
+  </tbody>
+</table>
+
+<h3>Project Layout</h3>
+<div class="card">
+<pre><code>telegram-clothing-order-bot/
+├── PROJECT_SPEC.md              This file
+├── Architecture.md              Code-level architecture guide
+├── README.md                    Project overview
+├── AGENTS.md                    AI agent conventions
+├── requirements.txt             Python dependencies
+├── .env.example                 Config template
+├── .gitignore
+├── deploy/
+│   └── telegram-clothing-order-bot.service
+├── supabase/
+│   └── schema.sql               Database DDL
+├── src/
+│   ├── bot.py                   Telegram handlers + order wizard
+│   ├── config.py                Settings loader
+│   ├── i18n.py                  English/Burmese translations
+│   ├── reports.py               Message formatting
+│   ├── storage.py               Storage Protocol
+│   ├── storage_factory.py       Build storage from settings
+│   ├── storage_supabase.py      Supabase implementation
+│   ├── storage_sheets.py        Sheets storage + exporter
+│   ├── storage_mirror.py        MirroredStorage decorator
+│   ├── sync_supabase_to_sheets.py  Batch sync script
+│   ├── sheet_setup.py           Sheets tab/header initializer
+│   └── services/
+│       ├── orders.py            OrderService (normalize + save)
+│       └── admin.py             AdminService (role check + reports)
+└── tests/
+    ├── conftest.py
+    ├── test_bot_admin_gate.py
+    ├── test_bot_order_wizard.py
+    ├── test_config.py
+    ├── test_admin_menu.py
+    ├── test_admin_service.py
+    ├── test_order_service.py
+    ├── test_reports.py
+    ├── test_storage_contract.py
+    ├── test_storage_factory.py
+    ├── test_storage_mirror.py
+    ├── test_storage_sheets_exporter.py
+    ├── test_storage_supabase.py
+    └── test_sync_supabase_to_sheets.py</code></pre>
+</div>
+
+<hr>
+
+<h2>Configuration</h2>
+<p>All secrets and settings via <code>.env</code> (never committed):</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Variable</th>
+      <th>Required</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>TELEGRAM_BOT_TOKEN</code></td><td>Always</td><td>Bot token from BotFather</td></tr>
+    <tr><td><code>STORAGE_BACKEND</code></td><td>Always</td><td><code>supabase</code> (default: <code>sheets</code>)</td></tr>
+    <tr><td><code>SUPABASE_URL</code></td><td>If supabase</td><td>Supabase project URL</td></tr>
+    <tr><td><code>SUPABASE_SERVICE_ROLE_KEY</code></td><td>If supabase</td><td>Service role API key</td></tr>
+    <tr><td><code>GOOGLE_SHEET_ID</code></td><td>If sheets or export</td><td>Google Spreadsheet ID</td></tr>
+    <tr><td><code>GOOGLE_SERVICE_ACCOUNT_FILE</code></td><td>If sheets or export</td><td>Path to service account JSON</td></tr>
+    <tr><td><code>GOOGLE_SHEETS_EXPORT_ENABLED</code></td><td>Optional</td><td><code>true</code> to enable Sheets mirror</td></tr>
+    <tr><td><code>GOOGLE_SHEET_TAB</code></td><td>Optional</td><td>Orders tab name (default: <code>Orders</code>)</td></tr>
+    <tr><td><code>TIMEZONE</code></td><td>Optional</td><td>Report timezone (default: <code>Asia/Yangon</code>)</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>Feature Requirements</h2>
+
+<h3>Seller Flow (Customer-Facing)</h3>
+
+<div class="feature-card done">
+  <h4>1. Language Selection <span class="badge badge-done">DONE</span></h4>
+  <p>On first <code>/start</code>, seller picks English or Burmese.</p>
+  <div class="acceptance">
+    <strong>Acceptance Criteria:</strong>
+    <ul>
+      <li>Language persists across sessions (stored in Supabase <code>user_settings</code>)</li>
+      <li>All menus and messages follow chosen language</li>
+      <li>Can change from Settings → Language</li>
+    </ul>
+  </div>
+</div>
+
+<div class="feature-card done">
+  <h4>2. Add Order Wizard <span class="badge badge-done">DONE</span></h4>
+  <p>Seller taps "Add Order", enters 11 fields through a single editable message.</p>
+  <div class="acceptance">
+    <strong>Acceptance Criteria:</strong>
+    <ul>
+      <li>Each step shows: field emoji + name + current value + question</li>
+      <li>Step counter shows progress (e.g., 3/11)</li>
+      <li>Back/Cancel available at every step</li>
+      <li>Choice fields use inline buttons (Payment Status, Payment Method, Delivery Status)</li>
+      <li>Text fields accept typed input</li>
+      <li>Preview shown after last step with Confirm/Change/Cancel</li>
+      <li>Order saved only after Confirm</li>
+      <li>All menu buttons blocked during active wizard (shows "order in progress")</li>
+      <li>User's typed answers are deleted from chat to keep it clean</li>
+    </ul>
+  </div>
+  <p><strong>Fields Collected:</strong></p>
+  <ol>
+    <li>Customer Name (text)</li>
+    <li>Phone (text)</li>
+    <li>Item (text)</li>
+    <li>Size (text)</li>
+    <li>Color (text)</li>
+    <li>Quantity (text, numeric validated)</li>
+    <li>Amount (text, numeric validated)</li>
+    <li>Payment Status (choice: Paid, Unpaid, COD, Deposit)</li>
+    <li>Payment Method (choice: KPay, Wave, AYA Pay, CB Pay, Cash, Other)</li>
+    <li>Delivery Status (choice: Pending, Delivered, Pickup, Cancelled, Returned)</li>
+    <li>Address/Note (text, optional)</li>
+  </ol>
+</div>
+
+<div class="feature-card done">
+  <h4>3. Unpaid List <span class="badge badge-done">DONE</span></h4>
+  <p>Seller taps "Unpaid List" → sees orders with Unpaid/COD/Deposit payment status.</p>
+</div>
+
+<div class="feature-card done">
+  <h4>4. Pending Delivery <span class="badge badge-done">DONE</span></h4>
+  <p>Seller taps "Pending Delivery" → sees orders with Pending delivery status.</p>
+</div>
+
+<div class="feature-card done">
+  <h4>5. Today Report <span class="badge badge-done">DONE</span></h4>
+  <p>Seller taps "Today Report" → sees today's totals (orders, amount, unpaid, pending).</p>
+</div>
+
+<div class="feature-card done">
+  <h4>6. Cancel Active Order <span class="badge badge-done">DONE</span></h4>
+  <p>Tapping Cancel during wizard clears order state and returns to main menu.</p>
+</div>
+
+<hr>
+
+<h3>Admin Features</h3>
+
+<div class="feature-card done">
+  <h4>7. Admin Role Gating <span class="badge badge-done">DONE</span></h4>
+  <p>Admin status determined by <code>user_settings.role == "admin"</code> in Supabase.</p>
+  <div class="acceptance">
+    <strong>Acceptance Criteria:</strong>
+    <ul>
+      <li>Non-admin users see no admin buttons in main menu</li>
+      <li>Admin users see "🛠️ Admin Panel" button</li>
+      <li>Admin panel has submenus: Orders, Statistics, Products, Customers</li>
+      <li>Non-admin tapping admin actions gets "Admin only ❌"</li>
+    </ul>
+  </div>
+</div>
+
+<div class="feature-card todo">
+  <h4>8. Order Status Management <span class="badge badge-todo">TODO</span></h4>
+  <p>Admin can change order status through its lifecycle.</p>
+  <p><strong>Lifecycle:</strong> <code>pending → confirmed → shipped → delivered</code> (any → <code>cancelled</code>)</p>
+  <div class="acceptance">
+    <strong>Acceptance Criteria:</strong>
+    <ul>
+      <li>Admin sees all orders with current status badge</li>
+      <li>Tap order → see full details → choose new status</li>
+      <li>Status change updates Supabase immediately</li>
+      <li>Sheets mirror reflects status change if export enabled</li>
+      <li>Cancelled orders are excluded from active lists</li>
+    </ul>
+  </div>
+</div>
+
+<div class="feature-card todo">
+  <h4>9. Statistics / Analytics <span class="badge badge-todo">TODO</span></h4>
+  <p>Admin sees revenue and order metrics.</p>
+  <div class="acceptance">
+    <strong>Acceptance Criteria:</strong>
+    <ul>
+      <li>Time filters: Today / This Week / This Month</li>
+      <li>Shows: total revenue (MMK), order count, breakdown by status</li>
+      <li>Top 5 most-ordered items with quantity</li>
+      <li>Average order value</li>
+      <li>Repeat vs new customer count</li>
+    </ul>
+  </div>
+</div>
+
+<div class="feature-card todo">
+  <h4>10. Customer Management <span class="badge badge-todo">TODO</span></h4>
+  <p>Admin can view and manage customers.</p>
+  <div class="acceptance">
+    <strong>Acceptance Criteria:</strong>
+    <ul>
+      <li>List all customers: name, phone, total orders, total spent</li>
+      <li>Sort by: most orders, most spent, most recent</li>
+      <li>Tap customer → see their full order history</li>
+      <li>Ban/unban customer (prevents new orders)</li>
+      <li>Banned customer gets friendly message when trying to order</li>
+    </ul>
+  </div>
+</div>
+
+<div class="feature-card todo">
+  <h4>11. Product Management <span class="badge badge-todo">TODO</span></h4>
+  <p>Admin can manage the product catalog.</p>
+  <div class="acceptance">
+    <strong>Acceptance Criteria:</strong>
+    <ul>
+      <li>Add product: name, price, available sizes, colors, stock quantity</li>
+      <li>Edit product details</li>
+      <li>Activate/deactivate products (in_stock toggle)</li>
+      <li>Stock alert when quantity drops below threshold (configurable)</li>
+      <li>Out-of-stock products hidden from order wizard Item field</li>
+    </ul>
+  </div>
+</div>
+
+<div class="feature-card todo">
+  <h4>12. Export / Reports <span class="badge badge-todo">TODO</span></h4>
+  <p>Admin can export data to Google Sheets or view filtered reports.</p>
+  <div class="acceptance">
+    <strong>Acceptance Criteria:</strong>
+    <ul>
+      <li>Orders by date range (seller picks start/end date)</li>
+      <li>Revenue by month summary</li>
+      <li>Pending orders only (for delivery planning)</li>
+      <li>Customer list export</li>
+      <li>Product sales summary export</li>
+      <li>All exports go to Google Sheets (admin-triggered, not automatic)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="feature-card todo">
+  <h4>13. Notifications / Alerts <span class="badge badge-todo">TODO</span></h4>
+  <p>Admin receives proactive Telegram messages for key events.</p>
+  <div class="acceptance">
+    <strong>Acceptance Criteria:</strong>
+    <ul>
+      <li>New order created → admin gets message with order summary within 5 seconds</li>
+      <li>Order cancelled → admin gets alert with reason</li>
+      <li>Stock below threshold → admin gets warning with product name + remaining qty</li>
+    </ul>
+  </div>
+</div>
+
+<hr>
+
+<h2>Non-Functional Requirements</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Requirement</th>
+      <th>Target</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Response time</td><td>All bot responses under 3 seconds</td></tr>
+    <tr><td>Device support</td><td>Works on low-end Android with spotty 3G</td></tr>
+    <tr><td>Languages</td><td>English + Burmese for all user-facing text</td></tr>
+    <tr><td>Platform</td><td>Phone-only sellers, no desktop/web dependency</td></tr>
+    <tr><td>Data isolation</td><td>One Supabase project per client</td></tr>
+    <tr><td>Reliability</td><td>Mirror export failure must not block primary save</td></tr>
+    <tr><td>Testing</td><td>All storage/service logic covered by unit tests</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>Out of Scope (v1)</h2>
+<div class="card">
+  <ul>
+    <li>Multi-language beyond English/Burmese</li>
+    <li>Customer self-service (order tracking, history)</li>
+    <li>Payment gateway integration (KBZPay/WavePay API)</li>
+    <li>Inventory barcode scanning</li>
+    <li>Web admin dashboard</li>
+    <li>Multi-shop per single bot instance</li>
+    <li>Customer-facing order status queries</li>
+    <li>Real-time WebSocket updates (polling is sufficient)</li>
+    <li>File/photo uploads for products</li>
+  </ul>
+</div>
+
+</div>
+</body>
+</html>
